@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhiyang Chen</title>
-  <meta name="description" content="Zhiyang Chen — Ph.D. candidate at the University of Toronto researching LLM security and blockchain security.">
+  <title>Zhiyang Chen | Applied Formal Methods, Programming Languages, and Systems</title>
+  <meta name="description" content="Zhiyang Chen’s research spans applied formal methods, programming languages, and systems. He studies software security, performance optimization, and efficient agentic systems.">
   <link rel="icon" type="image/jpeg" href="images/me.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-  <link rel="stylesheet" href="stylesheet.css?v=20261122-compcert-lab">
+  <link rel="stylesheet" href="stylesheet.css?v=20261221-typography">
 </head>
 <body>
   <header class="site-header">
@@ -40,7 +40,7 @@
       <section id="about" class="section">
         <div class="container">
           <div class="profile">
-            <img src="images/me.jpg" alt="Profile Photo">
+            <img src="images/me.jpg" width="4064" height="4785" alt="Zhiyang Chen">
             <nav class="social-links profile-socials" aria-label="Professional profiles">
               <a class="cv-link" href="pdfs/Zhiyang-Chen-CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Zhiyang Chen's CV (PDF)" title="View CV">CV</a>
               <a href="mailto:zhiychen@cs.toronto.edu" aria-label="Email Zhiyang Chen" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
@@ -55,19 +55,28 @@
           <div class="bio">
             <p class="eyebrow">Ph.D. Candidate · University of Toronto</p>
             <h1>Zhiyang Chen</h1>
-            <p>
-              I am visiting the <a href="https://ast.ethz.ch/the-group/group-members.html">Advanced Software Technologies Lab</a> at ETH Zurich,
-              hosted by <a href="https://people.inf.ethz.ch/suz/">Prof. Zhendong Su</a>. I am a Ph.D. candidate at the University of Toronto,
-              advised by <a href="https://www.cs.toronto.edu/~fanl/">Prof. Fan Long</a> in the
-              <a href="https://www.cs.toronto.edu/~prose/">PROSE Lab</a>.
+            <p class="research-intro">
+              I’m a researcher in applied formal methods, programming languages, and systems.
+              My work focuses on software security and performance optimization.
             </p>
             <p>
-              My research focuses on LLM security and blockchain security. I have worked on problems in
-              LLM-assisted code generation, DeFi protocols, rollups, and prediction markets. More broadly,
-              I have also collaborated on compilers, program analysis, and CUDA kernel generation.
+              I combine program analysis with AI agents to find bugs in compilers and GPU kernels.
+              To catch silent miscompilations, my agents generate C programs and compare their output
+              across optimization levels.
+            </p>
+            <p>
+              I also build efficient agentic systems for long-horizon tasks. I study why agents stall or
+              repeat work. For compiler testing, I built a system that runs tests in the background and shares
+              results across agents to reduce the time and tokens spent per distinct bug.
+            </p>
+            <p class="affiliations">
+              My Ph.D. advisor is <a href="https://www.cs.toronto.edu/~fanl/">Prof. Fan Long</a> in the
+              <a href="https://www.cs.toronto.edu/~prose/">PROSE Lab</a>. I’m currently visiting
+              <a href="https://people.inf.ethz.ch/suz/">Prof. Zhendong Su</a>’s
+              <a href="https://ast.ethz.ch/the-group/group-members.html">Advanced Software Technologies Lab</a> at ETH Zurich.
             </p>
             <details class="folded-section">
-              <summary>My Past Experience</summary>
+              <summary>Industry experience and mentors</summary>
               <div class="experience-block">
                 <h4>Industry Experience</h4>
                 <p>
@@ -94,7 +103,34 @@
             </details>
           </div>
 
-
+          <section class="highlights" aria-labelledby="highlights-title">
+            <h2 class="eyebrow" id="highlights-title">Highlights</h2>
+            <div class="highlight-columns">
+              <article>
+                <h3><a href="#contributions"><span id="bug-reports">422</span> bug reports</a></h3>
+                <p>
+                  My reports span <span id="bug-projects">46</span> projects, from GCC and LLVM to CUTLASS.
+                  So far, <span id="bug-verified">291</span> reports describe confirmed bugs,
+                  of which <span id="bug-fixed">115</span> have been fixed.
+                </p>
+              </article>
+              <article>
+                <h3><a href="https://sqlite.org/src/timeline?y=ci&amp;u=jeffchen&amp;n=1000">SQLite committer</a></h3>
+                <p>
+                  SQLite has merged 14 of my 17 check-ins into trunk, including
+                  optimizations to page cache lookups and record decoding.
+                </p>
+              </article>
+              <article>
+                <h3><a href="#publications">Security in practice</a></h3>
+                <p>
+                  Quantstamp adopted our <a href="#flashsyn">FlashSyn</a> tool for smart contract audits.
+                  Our <a href="#scam2prompt">Scam2Prompt</a> disclosures led MetaMask to add
+                  62 phishing sites to its blocklist.
+                </p>
+              </article>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -178,7 +214,7 @@
           <h2>Publications</h2>
           <h3>Selected Publications</h3>
 
-          <div class="publication-item">
+          <div class="publication-item" id="scam2prompt">
             <p>
               <strong>Zhiyang Chen</strong>, Tara Saba, Xun Deng, Xujie Si, Fan Long, “Scam2Prompt: A Scalable Framework for Auditing Malicious Scam Endpoints in Production LLMs”, International Conference on Machine Learning (ICML), 2026.
             </p>
@@ -263,7 +299,7 @@
             </div>
           </div>
 
-          <div class="publication-item">
+          <div class="publication-item" id="flashsyn">
             <p>
               <strong>Zhiyang Chen</strong>, Sidi Mohamed Beillahi, Fan Long, “FlashSyn: Flash Loan Attack Synthesis via Counter Example Driven Approximation”  (ICSE 2024).
             </p>
@@ -481,7 +517,7 @@
                 <tr><th scope="row" class="report-project"><a href="https://github.com/ammkrn/nanoda_lib/issues?q=is%3Aissue%20author%3Ajeffchen006" target="_blank" rel="noopener noreferrer">Nanoda</a></th><td><div class="report-meter"><div class="report-scale"><div class="report-bar" role="img" aria-label="Nanoda: 2 submissions; 1 confirmed, 1 pending" style="width:1.8692%"><span class="report-segment status-confirmed" style="flex-grow:1" title="Confirmed: 1 (#96)"></span><span class="report-segment status-pending" style="flex-grow:1" title="Pending: 1 (#95)"></span></div></div><strong class="report-total">2</strong></div><div class="report-tallies"><span class="status-tally status-confirmed" title="Confirmed: 1 (#96)">1 confirmed</span> · <span class="status-tally status-pending" title="Pending: 1 (#95)">1 pending</span></div></td></tr>
                 <tr class="report-expand-row"><td colspan="2" class="report-more-cell"><details class="report-more" id="more-lean-tooling"><summary aria-label="More Lean tooling repositories"><span class="report-more-label">4 more repos</span><span class="report-less-label">Show less</span></summary><table class="report-more-table" aria-label="Additional Lean tooling repositories"><colgroup><col class="report-more-project-col"><col></colgroup><tbody><tr><th scope="row" class="report-project"><a href="https://github.com/leanprover/con-leche/issues?q=is%3Aissue%20author%3Ajeffchen006" target="_blank" rel="noopener noreferrer">con-leche</a></th><td><div class="report-meter"><div class="report-scale"><div class="report-bar" role="img" aria-label="con-leche: 1 submissions; 1 fixed" style="width:0.9346%"><span class="report-segment status-fixed" style="flex-grow:1" title="Fixed: 1 (#27)"></span></div></div><strong class="report-total">1</strong></div><div class="report-tallies"><span class="status-tally status-fixed" title="Fixed: 1 (#27)">1 fixed</span></div></td></tr><tr><th scope="row" class="report-project"><a href="https://github.com/corun1024/lazylean/issues?q=is%3Aissue%20author%3Ajeffchen006" target="_blank" rel="noopener noreferrer">LazyLean</a></th><td><div class="report-meter"><div class="report-scale"><div class="report-bar" role="img" aria-label="LazyLean: 1 submissions; 1 pending" style="width:0.9346%"><span class="report-segment status-pending" style="flex-grow:1" title="Pending: 1 (#1)"></span></div></div><strong class="report-total">1</strong></div><div class="report-tallies"><span class="status-tally status-pending" title="Pending: 1 (#1)">1 pending</span></div></td></tr><tr><th scope="row" class="report-project"><a href="https://github.com/leanprover/lean4export/issues?q=is%3Aissue%20author%3Ajeffchen006" target="_blank" rel="noopener noreferrer">lean4export</a></th><td><div class="report-meter"><div class="report-scale"><div class="report-bar" role="img" aria-label="lean4export: 1 submissions; 1 pending" style="width:0.9346%"><span class="report-segment status-pending" style="flex-grow:1" title="Pending: 1 (#64)"></span></div></div><strong class="report-total">1</strong></div><div class="report-tallies"><span class="status-tally status-pending" title="Pending: 1 (#64)">1 pending</span></div></td></tr><tr><th scope="row" class="report-project"><a href="https://github.com/digama0/lean4lean/issues?q=is%3Aissue%20author%3Ajeffchen006" target="_blank" rel="noopener noreferrer">Lean4Lean</a></th><td><div class="report-meter"><div class="report-scale"><div class="report-bar" role="img" aria-label="Lean4Lean: 1 submissions; 1 pending" style="width:0.9346%"><span class="report-segment status-pending" style="flex-grow:1" title="Pending: 1 (#73)"></span></div></div><strong class="report-total">1</strong></div><div class="report-tallies"><span class="status-tally status-pending" title="Pending: 1 (#73)">1 pending</span></div></td></tr></tbody></table></details></td></tr>
               </tbody>
-              <tbody aria-label="Web3 Security">
+              <tbody aria-label="Web3 Security" data-report-kind="phishing">
                 <tr><th scope="rowgroup" rowspan="1" class="report-category-name">Web3 Security</th><th scope="row" class="report-project"><a href="https://github.com/MetaMask/eth-phishing-detect/issues?q=is%3Aissue%20author%3Ajeffchen006" target="_blank" rel="noopener noreferrer">MetaMask/eth-phishing-detect</a></th><td><div class="report-meter"><div class="report-scale"><div class="report-bar" role="img" aria-label="MetaMask/eth-phishing-detect: 34 submissions; 1 fixed, 27 confirmed, 1 pending, 4 duplicate, 1 rejected" style="width:31.7757%"><span class="report-segment status-fixed" style="flex-grow:1" title="Fixed: 1 (#184417)"></span><span class="report-segment status-confirmed" style="flex-grow:27" title="Confirmed: 27 (#184614, #184584, #184583, #184425, #184424, #184423, #184419, #184418, #184416, #184415, #184414, #184412, #184411, #184410, #183939, #183938, #183937, #183936, #183935, #183934, #183933, #183812, #183811, #183581, #183580, #168211, #167978)"></span><span class="report-segment status-pending" style="flex-grow:1" title="Pending: 1 (#184420)"></span><span class="report-segment status-duplicate" style="flex-grow:4" title="Duplicate: 4 (#184421, #184413, #183499, #183496)"></span><span class="report-segment status-rejected" style="flex-grow:1" title="Rejected: 1 (#183487)"></span></div></div><strong class="report-total">34</strong></div><div class="report-tallies"><span class="status-tally status-fixed" title="Fixed: 1 (#184417)">1 fixed</span> · <span class="status-tally status-confirmed" title="Confirmed: 27 (#184614, #184584, #184583, #184425, #184424, #184423, #184419, #184418, #184416, #184415, #184414, #184412, #184411, #184410, #183939, #183938, #183937, #183936, #183935, #183934, #183933, #183812, #183811, #183581, #183580, #168211, #167978)">27 confirmed</span> · <span class="status-tally status-pending" title="Pending: 1 (#184420)">1 pending</span> · <span class="status-tally status-duplicate" title="Duplicate: 4 (#184421, #184413, #183499, #183496)">4 duplicate</span> · <span class="status-tally status-rejected" title="Rejected: 1 (#183487)">1 rejected</span></div></td></tr>
               </tbody>
             </table>
@@ -494,7 +530,7 @@
         <div class="container">
           <h2>Open Source Tool Building</h2>
           <p class="contribution-tools"><a href="https://github.com/jeffchen006/CrossGuard-Artifact" target="_blank" rel="noopener noreferrer" title="Control-flow protection for DeFi contracts">CrossGuard</a> · <a href="https://github.com/FlashSyn-Artifact/FlashSyn-Artifact-ICSE24" target="_blank" rel="noopener noreferrer" title="Flash-loan attack synthesis">FlashSyn</a> · <a href="https://github.com/Trace2Inv-Artifact/Trace2Inv-Artifact-FSE24" target="_blank" rel="noopener noreferrer" title="Smart-contract invariant generation">Trace2Inv</a> · <a href="https://github.com/Scam2Prompt/Scam2Prompt" target="_blank" rel="noopener noreferrer" title="Auditing scam endpoints in LLM-generated code">Scam2Prompt</a> · <a href="https://github.com/jeffchen006/OpenTracer" target="_blank" rel="noopener noreferrer" title="EVM transaction-trace analysis">OpenTracer</a> · <a href="https://github.com/jeffchen006/vyper-select" target="_blank" rel="noopener noreferrer" title="Vyper compiler version manager">vyper-select</a> · <a href="https://github.com/jeffchen006/TxSpectorHelper" target="_blank" rel="noopener noreferrer" title="Transaction-trace translation helpers">TxSpectorHelper</a> · <a href="https://github.com/jeffchen006/Forking-Exploit-Transaction-between-Blockchains" target="_blank" rel="noopener noreferrer" title="Replicating historical exploits across EVM-compatible blockchains">Exploit replication</a> · <a href="https://github.com/jeffchen006/paper-reader" target="_blank" rel="noopener noreferrer" title="Literature retrieval and related-work generation">paper-reader</a> · <a href="https://github.com/jeffchen006/claudecode-codex-telegram" target="_blank" rel="noopener noreferrer" title="Telegram bridge for Claude Code and Codex">Telegram bridge</a></p>
-          <p class="sqlite-contribution">SQLite optimizations: <a href="https://sqlite.org/src/timeline?y=ci&amp;u=jeffchen&amp;n=1000" target="_blank" rel="noopener noreferrer">16 check-ins</a> (14 merged)</p>
+          <p class="sqlite-contribution">SQLite optimizations: <a href="https://sqlite.org/src/timeline?y=ci&amp;u=jeffchen&amp;n=1000" target="_blank" rel="noopener noreferrer">17 check-ins</a> (14 merged)</p>
         </div>
       </section>
 
@@ -725,6 +761,25 @@
     </div>
   </dialog>
 
+  <script>
+    // Include collapsed projects, but keep phishing reports separate from software bugs.
+    const softwareReports = document.querySelectorAll('.contribution-table > tbody:not([data-report-kind="phishing"]) .report-tallies');
+    if (softwareReports.length) {
+      const counts = { total: 0, fixed: 0, confirmed: 0 };
+      for (const row of softwareReports) {
+        for (const tally of row.querySelectorAll('.status-tally')) {
+          const count = parseInt(tally.textContent, 10);
+          counts.total += count;
+          if (tally.classList.contains('status-fixed')) counts.fixed += count;
+          if (tally.classList.contains('status-confirmed')) counts.confirmed += count;
+        }
+      }
+      document.getElementById('bug-reports').textContent = counts.total;
+      document.getElementById('bug-projects').textContent = softwareReports.length;
+      document.getElementById('bug-verified').textContent = counts.confirmed + counts.fixed;
+      document.getElementById('bug-fixed').textContent = counts.fixed;
+    }
+  </script>
   <script src="media-player.js"></script>
 </body>
 </html>

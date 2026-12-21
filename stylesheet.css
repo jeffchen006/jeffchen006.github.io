@@ -31,6 +31,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, h4, h5, h6, th, strong, b, button {
+  font-weight: inherit;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -98,7 +102,6 @@ img {
 .site-brand {
   color: #ffffff;
   font-size: 1rem;
-  font-weight: 500;
   letter-spacing: 0;
   white-space: nowrap;
 }
@@ -252,20 +255,18 @@ main {
 .section h3 {
   margin: 0 0 0.45rem;
   font-size: 1.22rem;
-  font-weight: 400;
   line-height: 1.35;
 }
 
 #about {
-  padding-top: 4.75rem;
-  padding-bottom: 4.5rem;
+  padding: 3.25rem 0 2.75rem;
 }
 
 #about .container {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   align-items: start;
-  gap: clamp(2.5rem, 7vw, 5.5rem);
+  gap: 2.5rem clamp(2.5rem, 6vw, 4.5rem);
 }
 
 #about .profile {
@@ -304,7 +305,6 @@ main {
 
 .profile-socials .cv-link {
   font-size: 1rem;
-  font-weight: 500;
 }
 
 #about .bio {
@@ -313,25 +313,81 @@ main {
   min-width: 0;
 }
 
-.eyebrow {
+.bio .eyebrow,
+.highlights .eyebrow {
   margin-bottom: 0.45rem;
   color: var(--accent);
   font-size: 0.78rem;
-  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .bio h1 {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1rem;
   font-size: clamp(2.35rem, 6vw, 2.6rem);
-  font-weight: 300;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
 .bio > p:not(.eyebrow) {
   max-width: 43rem;
+  text-wrap: pretty;
+}
+
+.research-intro {
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.affiliations {
+  font-size: 0.94rem;
+  color: #474747;
+}
+
+.bio .folded-section:not([open]) {
+  margin-top: 1rem;
+  border: 0;
+  background: transparent;
+}
+
+.bio .folded-section:not([open]) summary {
+  width: fit-content;
+  padding: 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.highlights {
+  grid-column: 1 / -1;
+}
+
+.highlights .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.1rem;
+}
+
+.highlights .eyebrow::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.highlight-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.highlight-columns h3 {
+  font-size: 1.14rem;
+}
+
+.highlight-columns p {
+  margin: 0;
+  font-size: 0.94rem;
+  text-wrap: pretty;
 }
 
 .icon {
@@ -351,7 +407,6 @@ main {
   color: #333333;
   cursor: pointer;
   font-size: 0.93rem;
-  font-weight: 500;
   list-style-position: inside;
 }
 
@@ -391,7 +446,6 @@ main {
 .news-item time {
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -421,10 +475,6 @@ main {
   margin-bottom: 0.55rem;
 }
 
-.publication-item strong {
-  font-weight: 500;
-}
-
 .publication-impact {
   padding: 0.62rem 0.75rem;
   border-left: 3px solid var(--accent);
@@ -437,7 +487,6 @@ main {
 
 .publication-impact a {
   color: #005866;
-  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.2em;
@@ -456,7 +505,6 @@ main {
   gap: 0.35rem;
   margin-right: 0.35rem;
   color: var(--accent);
-  font-weight: 700;
 }
 
 .publication-presentations-academic {
@@ -509,7 +557,6 @@ main {
   color: var(--accent);
   box-shadow: -3px 0 7px rgba(0, 0, 0, 0.05);
   font-size: 0.73rem;
-  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
 }
@@ -601,7 +648,6 @@ main {
   background: rgba(0, 0, 0, 0.78);
   color: #ffffff;
   font-size: 0.76rem;
-  font-weight: 700;
   line-height: 1;
 }
 
@@ -624,7 +670,6 @@ main {
   gap: 0.45rem;
   color: var(--muted);
   font-size: 0.82rem;
-  font-weight: 650;
 }
 
 .publication-media-placeholder i {
@@ -649,7 +694,6 @@ main {
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.76rem;
-  font-weight: 500;
   line-height: 1.25;
   white-space: nowrap;
 }
@@ -838,7 +882,7 @@ footer button:hover {
   }
 
   #about {
-    padding-top: 3.25rem;
+    padding: 2rem 0 2.5rem;
   }
 
   #about .container {
@@ -853,7 +897,7 @@ footer button:hover {
   }
 
   #about .profile img {
-    width: 260px;
+    width: 180px;
   }
 
   #about .bio {
@@ -862,8 +906,13 @@ footer button:hover {
   }
 
   .bio h1,
-  .eyebrow {
+  .bio .eyebrow {
     text-align: center;
+  }
+
+  .highlight-columns {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .news-item {
@@ -900,6 +949,24 @@ footer button:hover {
 
   .project-item img {
     width: min(240px, 100%);
+  }
+}
+
+@media (max-width: 710px) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
+  .site-header nav ul {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.25rem 0.45rem;
+  }
+
+  .site-header nav a {
+    font-size: clamp(0.76rem, 3.8vw, 0.9rem);
   }
 }
 
@@ -957,12 +1024,11 @@ footer .lab-entry:focus-visible {
 .contribution-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9rem; }
 .contribution-table caption { margin: 0.75rem 0; color: var(--muted); text-align: left; font-size: 0.8rem; }
 .contribution-table th, .contribution-table td { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-.contribution-table th { font-weight: 500; }
 .contribution-table thead { background: var(--soft-surface); }
 .report-category-col { width: 18%; }
 .report-project-col { width: 28%; }
 .report-status-col { width: 54%; }
-.contribution-table .report-category-name { vertical-align: top; padding-top: 1rem; color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+.contribution-table .report-category-name { vertical-align: top; padding-top: 1rem; color: var(--muted); font-size: 0.78rem; }
 .report-project { overflow-wrap: anywhere; }
 .contribution-table a { text-decoration: underline; }
 .contribution-table-wrap:focus-visible { outline: 2px solid var(--accent); }
@@ -979,7 +1045,7 @@ footer .lab-entry:focus-visible {
 .report-scale { flex: 1; min-width: 0; }
 .report-bar { display: flex; height: 12px; overflow: hidden; border-radius: 3px; }
 .report-segment { flex-basis: 0; min-width: 0; background: var(--status-color); }
-.report-total { min-width: 1.5rem; text-align: right; font-size: 0.85rem; font-weight: 500; }
+.report-total { min-width: 1.5rem; text-align: right; font-size: 0.85rem; }
 .report-tallies { margin-top: 0.25rem; color: #595959; font-size: 0.75rem; line-height: 1.45; }
 .status-tally::before { content: ''; display: inline-block; width: 0.45rem; height: 0.45rem; margin-right: 0.25rem; border-radius: 1px; background: var(--status-color); }
 .report-sources { display: block; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 300; }

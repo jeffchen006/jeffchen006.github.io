@@ -479,20 +479,24 @@ main {
   margin-bottom: 2rem;
 }
 
-#preprints .publication-item {
+#hidden-gems {
+  margin-top: 2rem;
+}
+
+.preprint-list .publication-item {
   grid-template-columns: minmax(0, 1fr) 9.5rem;
   padding: 0.85rem 0;
 }
 
-#preprints p {
+.preprint-list p {
   margin-bottom: 0;
 }
 
-#preprints time {
+.preprint-list time {
   white-space: nowrap;
 }
 
-#preprints .publication-links {
+.preprint-list .publication-links {
   grid-column: auto;
 }
 
@@ -943,7 +947,7 @@ footer button:hover {
   }
 
   .publication-item,
-  #preprints .publication-item {
+  .preprint-list .publication-item {
     grid-template-columns: 1fr;
     row-gap: 0.35rem;
   }

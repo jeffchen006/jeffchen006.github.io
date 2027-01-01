@@ -475,6 +475,27 @@ main {
   margin-bottom: 0.55rem;
 }
 
+#preprints {
+  margin-bottom: 2rem;
+}
+
+#preprints .publication-item {
+  grid-template-columns: minmax(0, 1fr) 9.5rem;
+  padding: 0.85rem 0;
+}
+
+#preprints p {
+  margin-bottom: 0;
+}
+
+#preprints time {
+  white-space: nowrap;
+}
+
+#preprints .publication-links {
+  grid-column: auto;
+}
+
 .publication-impact {
   padding: 0.62rem 0.75rem;
   border-left: 3px solid var(--accent);
@@ -921,7 +942,8 @@ footer button:hover {
     margin-bottom: 1.45rem;
   }
 
-  .publication-item {
+  .publication-item,
+  #preprints .publication-item {
     grid-template-columns: 1fr;
     row-gap: 0.35rem;
   }
